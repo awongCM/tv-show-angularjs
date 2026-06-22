@@ -1,0 +1,40 @@
+<div class="banner">
+  <div class="container">
+    <h1>TV SHOW PREMIERES</h1>
+    <p class="subtitle">Modernized with Angular — powered by TVMaze</p>
+  </div>
+</div>
+
+<div class="container main-frame">
+  <app-premiere-filters
+    [availableGenres]="availableGenres()"
+    [orderFields]="orderFields"
+    [filterText]="filterText()"
+    [genreFilter]="genreFilter()"
+    [orderField]="orderField()"
+    [orderReverse]="orderReverse()"
+    (filterTextChange)="filterText.set($event)"
+    (genreFilterChange)="genreFilter.set($event)"
+    (orderFieldChange)="orderField.set($event)"
+    (orderReverseChange)="orderReverse.set($event)"
+  />
+
+  <div class="results-container">
+    @if (loading()) {
+      <p class="status-message">Loading upcoming premieres…</p>
+    } @else if (error()) {
+      <p class="status-message error">{{ error() }}</p>
+    } @else if (filteredPremieres().length === 0) {
+      <p class="status-message">No episodes match your filters.</p>
+    } @else {
+      <ul class="episode-list">
+        @for (premiere of filteredPremieres(); track premiere.id) {
+          <app-premiere-card
+            [premiere]="premiere"
+            (genreSelected)="onGenreSelected($event)"
+          />
+        }
+      </ul>
+    }
+  </div>
+</div>

@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css?family=Archivo+Narrow');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #5dace9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Archivo Narrow', sans-serif;
+}
+
+.banner {
+  background-color: #0074cd;
+  color: #fff;
+  padding: 25px 0;
+}
+
+.banner h1 {
+  font-size: 50px;
+  line-height: 50px;
+  margin: 0;
+}
+
+.banner .subtitle {
+  margin: 8px 0 0;
+  font-size: 16px;
+  opacity: 0.85;
+}

@@ -1,0 +1,57 @@
+<li class="episode-item">
+  <div class="episode-row">
+    <div class="episode-image-col">
+      @if (premiere().imageUrl) {
+        <img [src]="premiere().imageUrl" [alt]="premiere().showTitle" />
+      } @else {
+        <div class="image-placeholder">No image</div>
+      }
+      <div class="ratings">
+        <strong>Rating:</strong>
+        @if (ratingPercentage() !== null) {
+          <span
+            class="label rating-badge"
+            [class.rating-good]="ratingPercentage()! >= 50"
+          >
+            <strong>%</strong> {{ ratingPercentage() }}
+          </span>
+        } @else {
+          <span class="label">N/A</span>
+        }
+      </div>
+    </div>
+
+    <div class="episode-details-col">
+      <h3>{{ premiere().showTitle }}: {{ premiere().episodeTitle }}</h3>
+      @if (premiere().overview) {
+        <p [innerHTML]="premiere().overview"></p>
+      } @else {
+        <p class="no-overview">No overview available.</p>
+      }
+    </div>
+
+    <div class="episode-meta-col">
+      <div class="fulldate">{{ premiere().date }}</div>
+      <ul class="show-info">
+        <li><strong>On Air:</strong> {{ premiere().airDays }} {{ premiere().airTime }}</li>
+        <li><strong>Network:</strong> {{ premiere().network }}</li>
+        <li><strong>Season #:</strong> {{ premiere().season }}</li>
+        <li>
+          <strong>Genres:</strong>
+          @for (genre of premiere().genres; track genre) {
+            <button
+              type="button"
+              class="label genre"
+              (click)="onGenreClick(genre)"
+            >
+              {{ genre }}
+            </button>
+          }
+          @if (premiere().genres.length === 0) {
+            <span>None listed</span>
+          }
+        </li>
+      </ul>
+    </div>
+  </div>
+</li>
