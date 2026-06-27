@@ -1,0 +1,33 @@
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.main-frame {
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: -30px;
+}
+
+.results-container {
+  min-height: 200px;
+}
+
+.episode-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.status-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  font-size: 18px;
+}
+
+.status-message.error {
+  color: #b94a48;
+}

@@ -1,0 +1,40 @@
+<div class="search-box">
+  <label for="filter-text">Filter:</label>
+  <input
+    id="filter-text"
+    type="text"
+    [ngModel]="filterText()"
+    (ngModelChange)="filterTextChange.emit($event)"
+  />
+
+  <label for="genre-filter">Genre:</label>
+  <select
+    id="genre-filter"
+    [ngModel]="genreFilter()"
+    (ngModelChange)="genreFilterChange.emit($event)"
+  >
+    <option [ngValue]="null">All</option>
+    @for (genre of availableGenres(); track genre) {
+      <option [ngValue]="genre">{{ genre }}</option>
+    }
+  </select>
+
+  <label for="order-field">Order by:</label>
+  <select
+    id="order-field"
+    [ngModel]="orderField()"
+    (ngModelChange)="orderFieldChange.emit($event)"
+  >
+    @for (field of orderFields(); track field) {
+      <option [value]="field">{{ field }}</option>
+    }
+  </select>
+
+  <select
+    [ngModel]="orderReverse()"
+    (ngModelChange)="orderReverseChange.emit($event)"
+  >
+    <option [ngValue]="true">Descending</option>
+    <option [ngValue]="false">Ascending</option>
+  </select>
+</div>

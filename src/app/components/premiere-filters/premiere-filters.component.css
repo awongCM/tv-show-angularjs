@@ -1,0 +1,23 @@
+.search-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  line-height: 50px;
+  background-color: #333;
+  color: #fff;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  padding: 0 10px;
+}
+
+.search-box label {
+  font-weight: bold;
+}
+
+.search-box input,
+.search-box select {
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+}
